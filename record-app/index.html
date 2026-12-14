@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 되짚기 · 2027 그려보기 (중학생 기록노트)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2ec;--card:#fff;--ink:#1f1d1a;--sub:#6f6a62;--line:#e4ded3;--acc:#2e7d8a;--sup:#2e5f8e;--ok:#246b4b;--soft:#f9e7e2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.25;margin:0}
+button,input,textarea{font:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+header.top{background:var(--ink);color:#fff;padding:28px 16px 22px}
+header.top .in{max-width:860px;margin:auto}
+header.top h1{font-size:clamp(26px,5.8vw,42px)}
+header.top h1 span{color:#8fd3c5}
+header.top p{color:#cfc9bf;margin:8px 0 16px}
+.meter{height:10px;background:#3a3732;border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s ease}
+.mtxt{font-size:14px;color:#cfc9bf;margin-top:6px}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:860px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);border-radius:10px;padding:10px 13px;min-height:44px;cursor:pointer;background:#fff;color:var(--ink);font-size:14px}
+.btn:hover{background:#faf8f4}
+.btn.main{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.btn.sup{background:var(--sup);color:#fff;border-color:var(--sup);font-weight:500}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+.status{font-size:14px;color:var(--sub);margin-left:auto}
+.tabs{max-width:860px;margin:auto;padding:0 16px 10px;display:flex;gap:6px;overflow-x:auto}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px}
+.tabs a b{color:var(--acc);font-weight:600}
+
+main{max-width:860px;margin:auto;padding:16px}
+.who{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:20px}
+.who-title{font-weight:700;margin-bottom:10px;display:block}
+.who-grid{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px}
+@media(max-width:640px){.who-grid{grid-template-columns:repeat(2,minmax(120px,1fr))}}
+.who-field label{display:block;font-size:13px;color:var(--sub);margin-bottom:4px;font-weight:500}
+.who-field input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:15px;background:#fdfcfa;color:var(--ink)}
+
+.part{margin:34px 0 10px}
+.part h2{font-size:clamp(23px,4.5vw,31px)}
+.part p{color:var(--sub);margin:6px 0 0}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px;margin:16px 0;scroll-margin-top:120px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sh h3{font-size:21px}
+.sh .cnt{font-size:14px;color:var(--acc);font-weight:700}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q label{display:flex;gap:10px;font-weight:500}
+.q label em{font-style:normal;color:var(--acc);font-weight:700;flex:none;width:1.7em}
+textarea{display:block;width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;line-height:1.6;resize:vertical;min-height:70px;background:#fdfcfa;color:var(--ink)}
+textarea.done{background:#fff;border-color:#c8ddd8}
+
+table.sum{width:100%;border-collapse:collapse;font-size:15px}
+table.sum th,table.sum td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top;text-align:left}
+table.sum th{width:6.2em;color:var(--sub);font-weight:600}
+table.sum thead th{color:var(--ink);font-weight:700;border-top:0}
+table.sum textarea{min-height:56px;margin:0}
+@media(max-width:600px){table.sum thead{display:none}table.sum tr{display:grid;padding:8px 0}table.sum th,table.sum td{border:0;padding:4px 0}table.sum td::before{content:attr(data-l);display:block;font-size:13px;color:var(--sub);margin-bottom:3px}}
+
+footer{max-width:860px;margin:auto;padding:10px 16px 60px;color:var(--sub);font-size:14px}
+.by{margin:0 0 6px;color:var(--ink);font-weight:500}
+
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.dlg.on{display:flex}
+.dlg .box{background:#fff;border-radius:16px;padding:22px;max-width:440px;width:100%}
+.dlg h3{font-size:20px;margin-bottom:10px}
+.dlg .row{display:flex;gap:8px;align-items:center;margin:10px 0}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+#report{display:none}
+
+@media print{
+  @page{size:A4;margin:16mm 16mm 18mm}
+  body{background:#fff}
+  header.top,.bar,.tabs,main,footer,.dlg{display:none!important}
+  #report{display:block;color:#1f1d1a;font-size:11pt;line-height:1.65}
+  .cover{height:248mm;display:flex;flex-direction:column;justify-content:center;page-break-after:always;border-left:8px solid var(--acc);padding-left:14mm}
+  .cover .yr{font-family:"Noto Serif KR",serif;font-size:44pt;line-height:1.05;font-weight:700}
+  .cover .yr span{color:var(--acc)}
+  .cover .nm{font-size:16pt;margin-top:10mm;font-weight:700}
+  .cover .dt{color:#6f6a62;margin-top:3mm}
+  .cover .quote{margin-top:14mm;font-family:"Noto Serif KR",serif;font-size:15pt;max-width:140mm}
+  .rp-part{page-break-before:always}
+  .rp-part:first-of-type{page-break-before:auto}
+  .rp-part h2{font-size:23pt;border-bottom:2px solid #1f1d1a;padding-bottom:3mm;margin-bottom:6mm}
+  .rp-sec{margin-bottom:8mm}
+  .rp-sec h3{font-size:15pt;color:var(--acc);margin-bottom:3mm}
+  .rp-q{break-inside:avoid;margin:0 0 4.5mm;padding-left:4mm;border-left:2px solid #e4ded3}
+  .rp-q .qq{font-weight:700;font-size:10.5pt;color:#4a463f}
+  .rp-q .aa{white-space:pre-wrap;margin-top:1mm}
+  .rp-q .aa.blank{color:#b3ada3}
+  table.rp{width:100%;border-collapse:collapse;font-size:10.5pt}
+  table.rp th,table.rp td{border:1px solid #d8d1c5;padding:3mm;vertical-align:top;text-align:left;white-space:pre-wrap}
+  table.rp thead th{background:#f3eee6}
+  .rp-foot{margin-top:10mm;color:#8a847a;font-size:9pt;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+  <h1>2026 되짚기 · <span>2027 그려보기</span></h1>
+  <p>한 해의 학교생활과 마음을 돌아보고 새 학년의 방향을 그려 보는 기록노트예요. 쓰는 대로 이 기기에 자동 저장돼요.</p>
+  <div class="meter"><i id="meter"></i></div>
+  <div class="mtxt" id="mtxt">0 / 0 질문 작성</div>
+</div></header>
+
+<div class="bar">
+  <div class="in">
+    <button class="btn main" id="bSave">저장</button>
+    <button class="btn sup" id="bPdf">PDF 보고서</button>
+    <button class="btn" id="bCopy">작성 내용 복사</button>
+    <button class="btn" id="bTxt">제출용 TXT</button>
+    <button class="btn" id="bExp">백업 내보내기</button>
+    <button class="btn" id="bImp">백업 불러오기</button>
+    <input type="file" id="fImp" accept=".json,application/json" hidden>
+    <span class="status" id="status">아직 저장 전</span>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</div>
+
+<main>
+  <div class="who">
+    <span class="who-title">내 정보(제출용 텍스트와 PDF 보고서 표지에 함께 들어가요)</span>
+    <div class="who-grid">
+      <div class="who-field">
+        <label for="grade">학년</label>
+        <input id="grade" placeholder="예: 1학년">
+      </div>
+      <div class="who-field">
+        <label for="cls">반</label>
+        <input id="cls" placeholder="예: 3반">
+      </div>
+      <div class="who-field">
+        <label for="num">번호</label>
+        <input id="num" placeholder="예: 12번">
+      </div>
+      <div class="who-field">
+        <label for="name">이름 또는 별명</label>
+        <input id="name" placeholder="예: 홍길동 / 햇살">
+      </div>
+    </div>
+  </div>
+  <div id="form"></div>
+</main>
+
+<footer>
+  <p class="by">만든이: 허민지샘</p>
+  저장은 이 브라우저 안에만 됩니다. 기기를 바꾸거나 브라우저 기록을 지우기 전에는 ‘백업 내보내기’나 ‘제출용 TXT’로 파일을 꼭 남겨 두세요.
+</footer>
+
+<div class="dlg" id="dlg"><div class="box">
+  <h3>PDF 보고서 만들기</h3>
+  <div class="row"><input type="checkbox" id="optBlank"><label for="optBlank">아직 쓰지 않은 질문도 포함하기</label></div>
+  <div class="row"><input type="checkbox" id="optCover" checked><label for="optCover">표지 넣기</label></div>
+  <p style="font-size:14px;color:#6f6a62;margin:8px 0 0">인쇄 창이 열리면 대상(프린터)을 <b>‘PDF로 저장’</b>으로 고르세요. 스마트폰에서는 공유·인쇄 메뉴에서 ‘PDF로 저장’을 선택하면 됩니다.</p>
+  <div class="acts"><button class="btn" id="dNo">취소</button><button class="btn main" id="dGo">만들기</button></div>
+</div></div>
+
+<div id="report"></div>
+
+<script>
+{
+const KEY='record-ms-2026-2027-rebuilt-v1';
+const PARTS=[
+  {
+    "t": "1부. 2026년 돌아보기",
+    "d": "기억에 남는 장면, 친구와 우리 반, 배움과 학교생활을 차근차근 떠올려 봐요.",
+    "secs": [
+      {
+        "id": "s1",
+        "t": "올해의 장면들",
+        "qs": [
+          "2026년을 한 문장(또는 해시태그 세 개)으로 표현한다면?",
+          "올해 가장 기억에 남는 학교 행사·수업 장면이나 가장 몰입했던 순간은?",
+          "올해 처음 도전했거나 결과와 상관없이 \"그러길 잘했다\" 싶은 선택은?",
+          "아무도 크게 주목하지 않았어도 꾸준히 이어 온 나만의 노력이 있다면?",
+          "마음처럼 되지 않았거나 아쉬웠던 일과, 그때의 나에게 해 주고 싶은 말은?",
+          "올해의 나에게 상장을 준다면 어떤 이름의 상을 주고 싶은가요?"
+        ]
+      },
+      {
+        "id": "s2",
+        "t": "친구와 우리 반",
+        "qs": [
+          "올해 가장 많이 함께 웃었거나 의지가 된 친구와 기억나는 장면은?",
+          "올해 새로 친해진 사람(또는 좋은 영향을 준 사람)과 그 계기는?",
+          "친구·가족·선생님과의 관계에서 서운함이나 갈등을 풀었던 경험이 있다면?",
+          "선생님·가족·선배·친구에게 들은 말 중 내 마음을 움직인 말 한마디는?",
+          "모둠·동아리·학급 활동에서 함께 해낸 일과 그때 내가 맡은 역할은?",
+          "고마웠지만 아직 제대로 전하지 못한 말: 누구에게, 어떤 말을 전하고 싶나요?"
+        ]
+      },
+      {
+        "id": "s3",
+        "t": "배움과 학교생활",
+        "qs": [
+          "올해 가장 흥미롭거나 재미있었던 과목·주제와 그 이유는?",
+          "가장 어려웠거나 버거웠던 과목·활동과, 어떻게 버텨 냈는지 적어 보세요.",
+          "나에게 맞는 공부 방법이나 집중 꿀팁을 찾았다면 무엇인가요?",
+          "수행평가·발표·탐구·시험 준비 과정에서 스스로 잘했다고 느낀 점은?",
+          "자주 들은 노래, 푹 빠졌던 취미·책·영상, 혹은 올해의 사진 한 장과 그 이유는?",
+          "성적표에는 보이지 않지만 올해 내가 성장했다고 느끼는 점은 무엇인가요?"
+        ]
+      }
+    ]
+  },
+  {
+    "t": "2부. 2027년 준비하기",
+    "d": "1부의 기록을 바탕으로 새 학년에 이어 갈 것과 새롭게 그려 볼 것들을 정해 봐요.",
+    "secs": [
+      {
+        "id": "s4",
+        "t": "이어 가고, 바꿔 볼 것",
+        "qs": [
+          "1년 전보다 익숙해졌거나 올해 생긴 좋은 습관 중 내년에도 이어 갈 것은?",
+          "올해 나를 지치게 했거나 고치고 싶었던 습관·패턴 한 가지는?",
+          "올해 아쉬웠던 경험에서 배운 점을 2027년에는 어떻게 활용해 볼까요?",
+          "2027년에는 욕심을 줄이거나 아예 \"하지 않기로\" 정할 것 한 가지는?"
+        ]
+      },
+      {
+        "id": "s5",
+        "t": "2027년 새 학년 설계",
+        "qs": [
+          "2027년 새 학년의 나를 한 단어로 표현한다면?",
+          "내년 이맘때 \"이건 해냈다!\"고 말하고 싶은 목표 한 가지는?",
+          "그 목표를 이루기 위해 매일 또는 매주 해 볼 가장 작은 실천은?",
+          "새 학년에 꼭 해 보고 싶은 활동, 동아리, 탐구 주제가 있다면?",
+          "요즘 호기심이 가거나 관심이 생기는 직업·분야와 그 이유는?",
+          "흔들리거나 지칠 때 꺼내 읽을, 2027년의 나에게 보내는 한 문장은?"
+        ]
+      }
+    ]
+  }
+];
+
+const SUM=[
+  ["한 마디", "올해를 표현한 한 문장", "2027년의 한 단어"],
+  ["배움·진로", "흥미로웠던 과목·성장", "해 볼 활동·관심 분야"],
+  ["습관·일상", "이어 갈 좋은 습관", "매일 할 가장 작은 실천"],
+  ["선택·도전", "잘했다 싶은 선택", "하지 않기로 정한 것"],
+  ["나에게", "올해의 상장 이름", "흔들릴 때 읽을 한 문장"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){data={}}
+
+const total=PARTS.reduce((n,p)=>n+p.secs.reduce((m,s)=>m+s.qs.length,0),0);
+
+$('form').innerHTML=PARTS.map(p=>`
+ <div class="part"><h2>${esc(p.t)}</h2><p>${esc(p.d)}</p></div>
+ ${p.secs.map(s=>`<section class="sec" id="${s.id}">
+   <div class="sh"><h3>${esc(s.t)}</h3><span class="cnt" id="c-${s.id}"></span></div>
+   ${s.qs.map((q,i)=>`<div class="q"><label for="${s.id}-${i}"><em>${i+1}</em>${esc(q)}</label><textarea id="${s.id}-${i}" data-k="${s.id}-${i}" rows="2"></textarea></div>`).join('')}
+ </section>`).join('')}`).join('')+`
+ <div class="part"><h2>한눈에 보는 두 해</h2><p>작성을 마치면서 앞에서 쓴 답 가운데 핵심만 짧게 옮겨 적어 보세요.</p></div>
+ <section class="sec" id="sum"><table class="sum"><thead><tr><th>주제</th><th>2026 되짚기</th><th>2027 그려보기</th></tr></thead><tbody>
+ ${SUM.map((r,i)=>`<tr><th>${esc(r[0])}</th><td data-l="2026 · ${esc(r[1])}"><textarea data-k="sum-${i}-a" placeholder="${esc(r[1])}"></textarea></td><td data-l="2027 · ${esc(r[2])}"><textarea data-k="sum-${i}-b" placeholder="${esc(r[2])}"></textarea></td></tr>`).join('')}
+ </tbody></table></section>`;
+
+$('tabs').innerHTML=PARTS.flatMap(p=>p.secs).map(s=>`<a href="#${s.id}">${esc(s.t)} <b id="t-${s.id}"></b></a>`).join('')+'<a href="#sum">한눈에 보는 두 해</a>';
+
+const areas=[...document.querySelectorAll('textarea[data-k]')];
+const grow=t=>{t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,56)+'px'};
+areas.forEach(t=>{t.value=data[t.dataset.k]||'';});
+
+const metaFields=['grade','cls','num','name'];
+metaFields.forEach(k=>{$(k).value=data['_'+k]||'';});
+
+function studentLabel(){
+ const g=(data._grade||'').trim();
+ const c=(data._cls||'').trim();
+ const n=(data._num||'').trim();
+ const nm=(data._name||'').trim();
+ const info=[g,c,n,nm].filter(Boolean).join(' ');
+ return info||'이름 미입력';
+}
+
+function progress(){
+ let done=0;
+ PARTS.forEach(p=>p.secs.forEach(s=>{
+  const n=s.qs.filter((_,i)=>(data[`${s.id}-${i}`]||'').trim()).length;done+=n;
+  $('c-'+s.id).textContent=`${n}/${s.qs.length}`;
+  $('t-'+s.id).textContent=`${n}/${s.qs.length}`;
+ }));
+ $('meter').style.width=(done/total*100)+'%';
+ $('mtxt').textContent=`${done} / ${total} 질문 작성`;
+ areas.forEach(t=>t.classList.toggle('done',!!t.value.trim()));
+}
+
+const now=()=>{const d=new Date();return `${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+function save(){
+ data._saved=new Date().toLocaleString('ko-KR');
+ try{localStorage.setItem(KEY,JSON.stringify(data));$('status').textContent='저장됨 · '+now()}
+ catch(e){$('status').textContent='자동 저장이 안 됩니다 — TXT/백업 내보내기를 이용하세요'}
+}
+
+let timer;
+const queue=()=>{$('status').textContent='작성 중…';clearTimeout(timer);timer=setTimeout(save,800)};
+areas.forEach(t=>t.addEventListener('input',()=>{data[t.dataset.k]=t.value;grow(t);progress();queue()}));
+metaFields.forEach(k=>{
+ $(k).addEventListener('input',e=>{data['_'+k]=e.target.value;queue()});
+});
+$('bSave').addEventListener('click',()=>{clearTimeout(timer);save()});
+window.addEventListener('beforeunload',()=>{clearTimeout(timer);save()});
+if(data._saved)$('status').textContent='불러옴 · 마지막 저장 '+data._saved;
+
+function buildPlainText(){
+ save();
+ const v=k=>(data[k]||'').trim();
+ const lines=[];
+ lines.push('====================================');
+ lines.push('2026 되짚기 · 2027 그려보기 (중학생 기록노트)');
+ lines.push('작성자: '+studentLabel());
+ lines.push('작성일시: '+new Date().toLocaleString('ko-KR'));
+ lines.push('====================================');
+ lines.push('');
+
+ PARTS.forEach(p=>{
+  lines.push('■ '+p.t);
+  p.secs.forEach(s=>{
+   lines.push('  ['+s.t+']');
+   s.qs.forEach((q,i)=>{
+    const ans=v(`${s.id}-${i}`)||'(미작성)';
+    lines.push(`  ${i+1}. ${q}`);
+    lines.push(`     → ${ans.replace(/\n/g,'\n        ')}`);
+   });
+   lines.push('');
+  });
+ });
+
+ lines.push('■ 한눈에 보는 두 해');
+ SUM.forEach((r,i)=>{
+  const a=v(`sum-${i}-a`)||'(미작성)';
+  const b=v(`sum-${i}-b`)||'(미작성)';
+  lines.push(`- ${r[0]} | 2026: ${a} | 2027: ${b}`);
+ });
+ return lines.join('\n');
+}
+
+$('bCopy').addEventListener('click',async()=>{
+ const txt=buildPlainText();
+ try{
+  await navigator.clipboard.writeText(txt);
+  $('status').textContent='작성 내용이 복사되었어요 · '+now();
+ }catch(e){
+  const ta=document.createElement('textarea');
+  ta.value=txt;document.body.appendChild(ta);ta.select();
+  document.execCommand('copy');ta.remove();
+  $('status').textContent='작성 내용이 복사되었어요 · '+now();
+ }
+});
+
+$('bTxt').addEventListener('click',()=>{
+ const txt=buildPlainText();
+ const b=new Blob([txt],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(b);
+ const safeName=(data._name||'기록').replace(/[^\w가-힣_-]/g,'');
+ const d=new Date();
+ a.download=`${safeName}_2026-2027_기록노트_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.txt`;
+ document.body.appendChild(a);a.click();a.remove();
+ $('status').textContent='TXT 파일을 내려받았어요 · '+now();
+});
+
+$('bExp').addEventListener('click',()=>{
+ save();
+ const b=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);
+ const d=new Date();a.download=`기록백업_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+ document.body.appendChild(a);a.click();a.remove();
+});
+
+$('bImp').addEventListener('click',()=>$('fImp').click());
+$('fImp').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{
+  try{
+   data=JSON.parse(r.result)||{};
+   areas.forEach(t=>{t.value=data[t.dataset.k]||'';grow(t)});
+   metaFields.forEach(k=>{$(k).value=data['_'+k]||''});
+   progress();save();$('status').textContent='백업을 불러왔어요 · '+now();
+  }catch(x){$('status').textContent='백업 파일을 읽지 못했어요'}
+ };
+ r.readAsText(f);e.target.value='';
+});
+
+function buildReport(blank,cover){
+ const v=k=>(data[k]||'').trim();
+ const theme=v('s5-0'),line=v('s1-0');
+ const d=new Date();
+ let h='';
+ if(cover)h+=`<div class="cover">
+  <div class="yr">2026<br><span>→ 2027</span></div>
+  <div class="nm">${esc(studentLabel())}의 한 해 기록노트</div>
+  <div class="dt">${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 작성</div>
+  ${line?`<div class="quote">“${esc(line)}”</div>`:''}
+  ${theme?`<div class="dt" style="margin-top:6mm">2027년 새 학년 키워드 · ${esc(theme.split('\n')[0])}</div>`:''}
+ </div>`;
+ PARTS.forEach(p=>{
+  const secs=p.secs.map(s=>{
+   const qs=s.qs.map((q,i)=>{const a=v(`${s.id}-${i}`);if(!a&&!blank)return'';
+    return `<div class="rp-q"><div class="qq">${esc(q)}</div><div class="aa${a?'':' blank'}">${a?esc(a):'(아직 쓰지 않음)'}</div></div>`}).join('');
+   return qs?`<div class="rp-sec"><h3>${esc(s.t)}</h3>${qs}</div>`:'';
+  }).join('');
+  if(secs)h+=`<div class="rp-part"><h2>${esc(p.t)}</h2>${secs}</div>`;
+ });
+ const rows=SUM.map((r,i)=>{const a=v(`sum-${i}-a`),b=v(`sum-${i}-b`);if(!a&&!b&&!blank)return'';return `<tr><th>${esc(r[0])}</th><td>${esc(a)}</td><td>${esc(b)}</td></tr>`}).join('');
+ if(rows)h+=`<div class="rp-part"><h2>한눈에 보는 두 해</h2><table class="rp"><thead><tr><th style="width:18%">주제</th><th>2026 되짚기</th><th>2027 그려보기</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ h+=`<div class="rp-foot">2026 되짚기 · 2027 그려보기 (중학생 기록노트) · 만든이: 허민지샘</div>`;
+ $('report').innerHTML=h||'<p>아직 작성한 답이 없습니다.</p>';
+}
+
+$('bPdf').addEventListener('click',()=>{save();$('dlg').classList.add('on')});
+$('dNo').addEventListener('click',()=>$('dlg').classList.remove('on'));
+$('dGo').addEventListener('click',()=>{
+ buildReport($('optBlank').checked,$('optCover').checked);
+ $('dlg').classList.remove('on');
+ setTimeout(()=>window.print(),150);
+});
+
+requestAnimationFrame(()=>areas.forEach(grow));
+progress();
+}
+</script>
+</body>
+</html>
